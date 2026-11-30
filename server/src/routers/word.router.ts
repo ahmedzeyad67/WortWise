@@ -10,12 +10,7 @@ import translationRouter from "./translation.router.js";
 
 const router = express.Router({ mergeParams: true });
 
-router.post(
-  "/",
-  wordValidators(),
-  validate,
-  wordController.addWordToVocabularyFile,
-);
+router.post("/", wordValidators(), validate, wordController.addWord);
 
 router
   .route("/:wordId")
@@ -23,13 +18,9 @@ router
     wordIdValidator,
     wordUpdateValidators,
     validate,
-    wordController.updateWordInVocabularyFile,
+    wordController.updateWord,
   )
-  .delete(
-    wordIdValidator,
-    validate,
-    wordController.removeWordFromVocabularyFile,
-  );
+  .delete(wordIdValidator, validate, wordController.removeWord);
 
 router.use(
   "/:wordId/translations",

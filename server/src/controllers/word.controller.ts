@@ -5,7 +5,7 @@ import type {
   IWordUpdateInput,
 } from "../types/vocabulary.types.js";
 
-const addWordToVocabularyFile = asyncWrapper(async (req, res) => {
+const addWord = asyncWrapper(async (req, res) => {
   const data = await wordService.addWordToVocabularyFile(
     req.params.fileId as string,
     req.body as IWordInput,
@@ -17,7 +17,7 @@ const addWordToVocabularyFile = asyncWrapper(async (req, res) => {
   });
 });
 
-const updateWordInVocabularyFile = asyncWrapper(async (req, res) => {
+const updateWord = asyncWrapper(async (req, res) => {
   const data = await wordService.updateWordInVocabularyFile(
     req.params.fileId as string,
     req.params.wordId as string,
@@ -30,7 +30,7 @@ const updateWordInVocabularyFile = asyncWrapper(async (req, res) => {
   });
 });
 
-const removeWordFromVocabularyFile = asyncWrapper(async (req, res) => {
+const removeWord = asyncWrapper(async (req, res) => {
   await wordService.removeWordFromVocabularyFile(
     req.params.fileId as string,
     req.params.wordId as string,
@@ -39,8 +39,20 @@ const removeWordFromVocabularyFile = asyncWrapper(async (req, res) => {
   res.status(204).send();
 });
 
+const searchWords = asyncWrapper(async (req, res) => {
+  const data = await wordService.searchWordsInVocabularyFiles(
+    req.query.q as string,
+  );
+
+  res.status(200).json({
+    status: "success",
+    data,
+  });
+});
+
 export default {
-  addWordToVocabularyFile,
-  updateWordInVocabularyFile,
-  removeWordFromVocabularyFile,
+  addWord,
+  updateWord,
+  removeWord,
+  searchWords,
 };

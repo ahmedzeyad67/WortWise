@@ -11,7 +11,7 @@ import type {
 } from "../types/vocabulary.types.js";
 import { getTranslationsBatch } from "./translation-provider.service.js";
 
-const MAX_IMPORT_LINES = 650;
+const MAX_IMPORT_LINES = 800;
 const MAX_TEXTS_PER_DEEPL_REQUEST = 50;
 
 export interface IVocabularyImportPreviewWord {
@@ -88,10 +88,7 @@ const getVocabularyImportPreview = async (
   onProgress?.({ phase: "checking-translations" });
 
   if (words.every((word) => word.translations.length === 0)) {
-    throw new AppError(
-      "DeepL could not translate the extracted entries",
-      502,
-    );
+    throw new AppError("DeepL could not translate the extracted entries", 502);
   }
 
   return { words };

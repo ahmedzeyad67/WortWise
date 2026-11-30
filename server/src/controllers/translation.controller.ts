@@ -1,7 +1,7 @@
 import translationService from "../services/translation.service.js";
 import asyncWrapper from "../middlewares/async-wrapper.js";
 
-const addTranslationToWord = asyncWrapper(async (req, res) => {
+const addTranslation = asyncWrapper(async (req, res) => {
   const data = await translationService.addTranslationToWord(
     req.params.fileId as string,
     req.params.wordId as string,
@@ -11,7 +11,7 @@ const addTranslationToWord = asyncWrapper(async (req, res) => {
   res.status(200).json({ status: "success", data });
 });
 
-const editTranslationInWord = asyncWrapper(async (req, res) => {
+const editTranslation = asyncWrapper(async (req, res) => {
   const data = await translationService.editTranslationInWord(
     req.params.fileId as string,
     req.params.wordId as string,
@@ -22,7 +22,7 @@ const editTranslationInWord = asyncWrapper(async (req, res) => {
   res.status(200).json({ status: "success", data });
 });
 
-const removeTranslationFromWord = asyncWrapper(async (req, res) => {
+const removeTranslation = asyncWrapper(async (req, res) => {
   const data = await translationService.removeTranslationFromWord(
     req.params.fileId as string,
     req.params.wordId as string,
@@ -33,7 +33,7 @@ const removeTranslationFromWord = asyncWrapper(async (req, res) => {
 });
 
 export default {
-  addTranslationToWord,
-  editTranslationInWord,
-  removeTranslationFromWord,
+  addTranslation,
+  editTranslation,
+  removeTranslation,
 };

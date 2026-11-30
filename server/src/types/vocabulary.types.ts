@@ -21,10 +21,12 @@ export interface IWordInput {
   translations: string[];
 }
 
-export interface IBookmarkedWord extends IWord {
+export interface IWordWithVocabularyFile extends IWord {
   vocabularyFileId: Types.ObjectId;
   vocabularyFileName: string;
 }
+
+export type IBookmarkedWord = IWordWithVocabularyFile;
 
 export interface IBookmarkedFile {
   name: string;

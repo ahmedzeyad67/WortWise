@@ -1,4 +1,4 @@
-import { body, param, type ValidationChain } from "express-validator";
+import { body, param, query, type ValidationChain } from "express-validator";
 import { translationValidators } from "./translation.validator.js";
 
 export const wordValidators = (fieldPath = ""): ValidationChain[] => {
@@ -43,6 +43,16 @@ export const wordValidators = (fieldPath = ""): ValidationChain[] => {
 export const wordIdValidator = param("wordId")
   .isMongoId()
   .withMessage("wordId must be a valid MongoDB ID");
+
+export const wordSearchValidators: ValidationChain[] = [
+  query("q")
+    .isString()
+    .withMessage("Search query must be a string")
+    .bail()
+    .trim()
+    .notEmpty()
+    .withMessage("Search query is required"),
+];
 
 export const wordUpdateValidators: ValidationChain[] = [
   body().custom((value) => {

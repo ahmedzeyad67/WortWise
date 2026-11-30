@@ -12,7 +12,7 @@ router.post(
   "/",
   translationInputValidators,
   validate,
-  translationController.addTranslationToWord,
+  translationController.addTranslation,
 );
 
 router
@@ -21,12 +21,12 @@ router
     translationIndexValidator,
     translationInputValidators,
     validate,
-    translationController.editTranslationInWord,
+    translationController.editTranslation,
   )
   .delete(
     translationIndexValidator,
     validate,
-    translationController.removeTranslationFromWord,
+    translationController.removeTranslation,
   );
 
 export default router;

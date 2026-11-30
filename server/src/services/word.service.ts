@@ -5,6 +5,7 @@ import type {
   IWord,
   IWordInput,
   IWordUpdateInput,
+  IWordWithVocabularyFile,
 } from "../types/vocabulary.types.js";
 import getWordFromVocabularyFile from "../utils/get-word-from-vocabulary-file.js";
 import getUniqueTranslations from "../utils/get-unique-translations.js";
@@ -111,8 +112,46 @@ const removeWordFromVocabularyFile = async (
   await vocabularyFile.save();
 };
 
+const searchWordsInVocabularyFiles = async (
+  query: string,
+): Promise<IWordWithVocabularyFile[]> => {
+  const normalizedQuery = normalizeTextForComparison(query);
+
+  if (!normalizedQuery) {
+    throw new AppError("Search query cannot be empty", 400);
+  }
+
+  const escapedQuery = normalizedQuery.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
+
+  const vocabularyFiles = await vocabularyModel.find({
+    "words.germanWord": { $regex: escapedQuery, $options: "i" },
+  });
+
+  const matchingWords: IWordWithVocabularyFile[] = [];
+
+  vocabularyFiles.forEach((vocabularyFile) => {
+    vocabularyFile.words.forEach((word) => {
+      if (
+        normalizeTextForComparison(word.germanWord).includes(normalizedQuery)
+      ) {
+        matchingWords.push({
+          _id: word._id,
+          germanWord: word.germanWord,
+          isBookmarked: word.isBookmarked,
+          translations: word.translations,
+          vocabularyFileId: vocabularyFile._id,
+          vocabularyFileName: vocabularyFile.name,
+        });
+      }
+    });
+  });
+
+  return matchingWords;
+};
+
 export default {
   addWordToVocabularyFile,
   updateWordInVocabularyFile,
   removeWordFromVocabularyFile,
+  searchWordsInVocabularyFiles,
 };
