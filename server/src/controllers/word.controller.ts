@@ -39,6 +39,18 @@ const removeWord = asyncWrapper(async (req, res) => {
   res.status(204).send();
 });
 
+const reorderWords = asyncWrapper(async (req, res) => {
+  const data = await wordService.reorderWordsInVocabularyFile(
+    req.params.fileId as string,
+    req.body.wordIds as string[],
+  );
+
+  res.status(200).json({
+    status: "success",
+    data,
+  });
+});
+
 const searchWords = asyncWrapper(async (req, res) => {
   const data = await wordService.searchWordsInVocabularyFiles(
     req.query.q as string,
@@ -54,5 +66,6 @@ export default {
   addWord,
   updateWord,
   removeWord,
+  reorderWords,
   searchWords,
 };

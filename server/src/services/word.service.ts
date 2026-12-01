@@ -112,6 +112,46 @@ const removeWordFromVocabularyFile = async (
   await vocabularyFile.save();
 };
 
+const reorderWordsInVocabularyFile = async (
+  fileId: string,
+  wordIds: string[],
+): Promise<IWord[]> => {
+  const vocabularyFile = await vocabularyModel.findById(fileId);
+
+  if (!vocabularyFile) {
+    throw new AppError("Vocabulary file not found", 404);
+  }
+
+  const wordsById = new Map(
+    vocabularyFile.words.map((word) => [word._id.toString(), word]),
+  );
+  const normalizedWordIds = wordIds.map((wordId) => wordId.toLowerCase());
+  const uniqueWordIds = new Set(normalizedWordIds);
+
+  if (
+    normalizedWordIds.length !== vocabularyFile.words.length ||
+    uniqueWordIds.size !== normalizedWordIds.length ||
+    normalizedWordIds.some((wordId) => !wordsById.has(wordId))
+  ) {
+    throw new AppError(
+      "wordIds must contain every word in the file exactly once",
+      400,
+    );
+  }
+
+  const reorderedWords = normalizedWordIds.map(
+    (wordId) => wordsById.get(wordId)!,
+  );
+  vocabularyFile.words.splice(
+    0,
+    vocabularyFile.words.length,
+    ...reorderedWords,
+  );
+  await vocabularyFile.save();
+
+  return vocabularyFile.words;
+};
+
 const searchWordsInVocabularyFiles = async (
   query: string,
 ): Promise<IWordWithVocabularyFile[]> => {
@@ -153,5 +193,6 @@ export default {
   addWordToVocabularyFile,
   updateWordInVocabularyFile,
   removeWordFromVocabularyFile,
+  reorderWordsInVocabularyFile,
   searchWordsInVocabularyFiles,
 };

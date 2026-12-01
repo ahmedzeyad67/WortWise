@@ -54,6 +54,27 @@ export const wordSearchValidators: ValidationChain[] = [
     .withMessage("Search query is required"),
 ];
 
+export const wordOrderValidators: ValidationChain[] = [
+  body().custom((value) => {
+    if (value === null || typeof value !== "object" || Array.isArray(value)) {
+      throw new Error("Request body must be an object");
+    }
+
+    if (Object.keys(value).some((key) => key !== "wordIds")) {
+      throw new Error("Request body may only contain wordIds");
+    }
+
+    return true;
+  }),
+  body("wordIds")
+    .isArray()
+    .withMessage("wordIds must be an array")
+    .bail(),
+  body("wordIds.*")
+    .isMongoId()
+    .withMessage("Each wordId must be a valid MongoDB ID"),
+];
+
 export const wordUpdateValidators: ValidationChain[] = [
   body().custom((value) => {
     if (value === null || typeof value !== "object" || Array.isArray(value)) {
