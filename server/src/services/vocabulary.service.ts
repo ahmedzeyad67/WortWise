@@ -1,9 +1,9 @@
 import vocabularyModel from "../models/vocabulary.model.js";
 import AppError from "../utils/app-error.js";
+import bookmarkOrderService from "./bookmark-order.service.js";
 import type {
   ICreateVocabularyFileInput,
   IBookmarkedFile,
-  IBookmarkedWord,
   IVocabularyFile,
 } from "../types/vocabulary.types.js";
 
@@ -16,22 +16,7 @@ const getAllVocabularyFiles = async (): Promise<IVocabularyFile[]> => {
 };
 
 const getBookmarkedFile = async (): Promise<IBookmarkedFile> => {
-  const vocabularyFiles = await vocabularyModel.find({
-    "words.isBookmarked": true,
-  });
-
-  const words: IBookmarkedWord[] = vocabularyFiles.flatMap((file) =>
-    file.words
-      .filter((word) => word.isBookmarked)
-      .map((word) => ({
-        _id: word._id,
-        germanWord: word.germanWord,
-        isBookmarked: word.isBookmarked,
-        translations: word.translations,
-        vocabularyFileId: file._id,
-        vocabularyFileName: file.name,
-      })),
-  );
+  const words = await bookmarkOrderService.getOrderedBookmarkedWords();
 
   return { name: "Bookmarked", words };
 };

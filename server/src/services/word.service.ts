@@ -2,6 +2,7 @@ import { Types } from "mongoose";
 import vocabularyModel from "../models/vocabulary.model.js";
 import AppError from "../utils/app-error.js";
 import type {
+  IBookmarkedWord,
   IWord,
   IWordInput,
   IWordUpdateInput,
@@ -10,6 +11,7 @@ import type {
 import getWordFromVocabularyFile from "../utils/get-word-from-vocabulary-file.js";
 import getUniqueTranslations from "../utils/get-unique-translations.js";
 import normalizeTextForComparison from "../utils/normalize-for-comparison.js";
+import bookmarkOrderService from "./bookmark-order.service.js";
 
 const addWordToVocabularyFile = async (
   fileId: string,
@@ -115,7 +117,11 @@ const removeWordFromVocabularyFile = async (
 const reorderWordsInVocabularyFile = async (
   fileId: string,
   wordIds: string[],
-): Promise<IWord[]> => {
+): Promise<IWord[] | IBookmarkedWord[]> => {
+  if (fileId === "bookmarked") {
+    return bookmarkOrderService.reorderBookmarkedWords(wordIds);
+  }
+
   const vocabularyFile = await vocabularyModel.findById(fileId);
 
   if (!vocabularyFile) {

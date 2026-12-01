@@ -33,6 +33,11 @@ export interface IBookmarkedFile {
   words: IBookmarkedWord[];
 }
 
+export interface IBookmarkOrder {
+  key: "bookmarked";
+  wordIds: Types.ObjectId[];
+}
+
 export type IWordUpdateInput = Partial<
   Pick<IWord, "germanWord" | "isBookmarked">
 >;
