@@ -11,7 +11,7 @@ import type {
 import getWordFromVocabularyFile from "../utils/get-word-from-vocabulary-file.js";
 import getUniqueTranslations from "../utils/get-unique-translations.js";
 import normalizeTextForComparison from "../utils/normalize-for-comparison.js";
-import bookmarkOrderService from "./bookmark-order.service.js";
+import bookmarkService from "./bookmark.service.js";
 
 const addWordToVocabularyFile = async (
   fileId: string,
@@ -119,7 +119,7 @@ const reorderWordsInVocabularyFile = async (
   wordIds: string[],
 ): Promise<IWord[] | IBookmarkedWord[]> => {
   if (fileId === "bookmarked") {
-    return bookmarkOrderService.reorderBookmarkedWords(wordIds);
+    return bookmarkService.reorderBookmarkedWords(wordIds);
   }
 
   const vocabularyFile = await vocabularyModel.findById(fileId);

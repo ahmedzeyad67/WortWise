@@ -3,6 +3,7 @@ import bookmarkOrderModel from "../models/bookmark-order.model.js";
 import vocabularyModel from "../models/vocabulary.model.js";
 import AppError from "../utils/app-error.js";
 import type { IBookmarkedWord } from "../types/vocabulary.types.js";
+import normalizeTextForComparison from "../utils/normalize-for-comparison.js";
 
 const getCurrentBookmarkedWords = async (): Promise<IBookmarkedWord[]> => {
   const vocabularyFiles = await vocabularyModel.find({
@@ -77,7 +78,24 @@ const reorderBookmarkedWords = async (
   return normalizedWordIds.map((wordId) => wordsById.get(wordId)!);
 };
 
+const searchBookmarkedWords = async (
+  query: string,
+): Promise<IBookmarkedWord[]> => {
+  const normalizedQuery = normalizeTextForComparison(query);
+
+  if (!normalizedQuery) {
+    throw new AppError("Search query cannot be empty", 400);
+  }
+
+  const bookmarkedWords = await getOrderedBookmarkedWords();
+
+  return bookmarkedWords.filter((word) =>
+    normalizeTextForComparison(word.germanWord).includes(normalizedQuery),
+  );
+};
+
 export default {
   getOrderedBookmarkedWords,
   reorderBookmarkedWords,
+  searchBookmarkedWords,
 };

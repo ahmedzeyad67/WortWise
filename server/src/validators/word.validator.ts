@@ -52,6 +52,10 @@ export const wordSearchValidators: ValidationChain[] = [
     .trim()
     .notEmpty()
     .withMessage("Search query is required"),
+  query("scope")
+    .optional()
+    .isIn(["all", "bookmarked"])
+    .withMessage('Search scope must be "all" or "bookmarked"'),
 ];
 
 export const wordOrderValidators: ValidationChain[] = [

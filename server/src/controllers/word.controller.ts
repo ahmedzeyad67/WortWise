@@ -1,4 +1,5 @@
 import wordService from "../services/word.service.js";
+import bookmarkService from "../services/bookmark.service.js";
 import asyncWrapper from "../middlewares/async-wrapper.js";
 import type {
   IWordInput,
@@ -52,9 +53,12 @@ const reorderWords = asyncWrapper(async (req, res) => {
 });
 
 const searchWords = asyncWrapper(async (req, res) => {
-  const data = await wordService.searchWordsInVocabularyFiles(
-    req.query.q as string,
-  );
+  const query = req.query.q as string;
+  const scope = req.query.scope as string | undefined;
+  const data =
+    scope === "bookmarked"
+      ? await bookmarkService.searchBookmarkedWords(query)
+      : await wordService.searchWordsInVocabularyFiles(query);
 
   res.status(200).json({
     status: "success",

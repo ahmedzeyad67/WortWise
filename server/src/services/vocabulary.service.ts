@@ -1,6 +1,6 @@
 import vocabularyModel from "../models/vocabulary.model.js";
 import AppError from "../utils/app-error.js";
-import bookmarkOrderService from "./bookmark-order.service.js";
+import bookmarkService from "./bookmark.service.js";
 import type {
   ICreateVocabularyFileInput,
   IBookmarkedFile,
@@ -16,7 +16,7 @@ const getAllVocabularyFiles = async (): Promise<IVocabularyFile[]> => {
 };
 
 const getBookmarkedFile = async (): Promise<IBookmarkedFile> => {
-  const words = await bookmarkOrderService.getOrderedBookmarkedWords();
+  const words = await bookmarkService.getOrderedBookmarkedWords();
 
   return { name: "Bookmarked", words };
 };
